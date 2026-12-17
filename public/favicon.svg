@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F4F6F8"/><stop offset="34%" stop-color="#C6CBD1"/>
+    <stop offset="51.9%" stop-color="#6E7681"/><stop offset="52%" stop-color="#9AA2AC"/>
+    <stop offset="74%" stop-color="#F4F6F8"/><stop offset="1" stop-color="#6E7681"/>
+  </linearGradient></defs>
+  <rect width="32" height="32" fill="#0B0A0C"/>
+  <rect x="1.5" y="1.5" width="29" height="29" fill="none" stroke="#8EC9EC" stroke-width="1"/>
+  <text x="16" y="23" font-family="Arial Black, Arial, sans-serif" font-size="18"
+        font-weight="900" text-anchor="middle" fill="url(#c)" letter-spacing="-1">SS</text>
+</svg>
