@@ -1,6 +1,6 @@
 /* Saish Sharma — offline shell + asset cache.
    Vimeo iframes are never cached. Bump CACHE when you ship a big change. */
-const CACHE = "saish-v12-1";
+const CACHE = "saish-v13-1";
 const scope = self.registration.scope;
 const u = (p) => new URL(p, scope).href;
 const INDEX = u("index.html");
@@ -11,8 +11,6 @@ const CORE = [
   u("public/fonts/jetbrains-mono-100-800.woff2"),
   u("public/fonts/courier-prime-400.woff2"),
   u("public/fonts/courier-prime-700.woff2"),
-  u("public/fonts/silkscreen-400.woff2"),
-  u("public/fonts/silkscreen-700.woff2"),
   u("public/vendor/vimeo-player.js"),
   u("public/art/name.avif"),
   u("public/art/name.webp"),
