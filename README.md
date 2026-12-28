@@ -1,16 +1,16 @@
 # Saish Sharma — portfolio site (deployable build)
 
-This folder is the **whole website**. It is currently set up for **GitHub Pages** at <https://aris-total.github.io/>. There is no build step and no framework.
+This folder is the **whole website**. It is deployed on **Vercel** at <https://portfolio-livid-one-10.vercel.app/>, built from the GitHub repo `aris-total/portfolio` (`main`, root = this folder). There is no build step and no framework.
 
 ```
 site/
-├── index.html            ← the site (CSS + JS inline, ~128 KB)
+├── index.html            ← the site (CSS + JS inline, ~133 KB)
 ├── 404.html              ← on-brand not-found page
 ├── sw.js                 ← service worker (offline shell + repeat-visit cache)
 ├── .nojekyll             ← tells GitHub Pages to serve files as-is
 ├── public/
 │   ├── art/              ← chrome pieces, name render, avatar (AVIF + WebP)
-│   ├── fonts/            ← self-hosted woff2 (7 files, 195 KB)
+│   ├── fonts/            ← self-hosted woff2 (5 files, ~180 KB)
 │   ├── vendor/           ← vimeo-player.js (only loads when a preview starts)
 │   ├── posters/          ← 6 video posters (AVIF + WebP)
 │   ├── plates/           ← 4 plate tiles + 4 full-size plates (AVIF + WebP)
@@ -23,7 +23,7 @@ site/
 ├── site.webmanifest
 ├── robots.txt
 ├── sitemap.xml
-├── vercel.json           ← optional Vercel config
+├── vercel.json           ← Vercel headers/caching config
 ├── netlify.toml          ← optional Netlify config
 ├── README.md
 └── UPGRADES.md           ← prioritised next steps / ideas
@@ -47,34 +47,34 @@ While editing, add `?nosw=1` to the URL to bypass the service worker cache: <htt
 
 ---
 
-## Deploy — GitHub Pages (current)
+## Deploy — Vercel (current)
 
-The site is prepared for the **`aris-total.github.io`** repository, which publishes at the root URL <https://aris-total.github.io/>.
+Push `main` in this folder to `https://github.com/aris-total/portfolio.git` and Vercel rebuilds automatically (project `portfolio`, team `aris-total`, framework **Other**, no build command, output directory `.`). `vercel.json` adds headers and caching.
 
-1. In **GitHub Desktop**: **File → Add Local Repository** → choose `D:\SAISH\PORTFOLIO\site`.
-2. Click **Publish repository**.
-3. Set the name to **`aris-total.github.io`**, keep **Keep this code private** unchecked, and publish.
-4. GitHub Pages publishes user-site repositories from the root of `main`. After 1–2 minutes the site should be live at <https://aris-total.github.io/>.
-5. If it is not live: repo **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder `/ (root)` → Save**.
+Git command (bundled with GitHub Desktop, since `git` is not on PATH):
 
-`index.html` must sit at the repo root, with `public/` beside it. Do not create a `site/` subfolder in the repo. `vercel.json` and `netlify.toml` are simply ignored by Pages.
+```powershell
+& "C:\Users\saish\AppData\Local\GitHubDesktop\app-3.7.1\resources\app\git\cmd\git.exe" push origin main
+```
 
-The service worker, AVIF, web fonts and Vimeo embeds all work on GitHub Pages because it serves over HTTPS.
+Then check <https://portfolio-livid-one-10.vercel.app/>. If you prefer the GUI: open the repo in GitHub Desktop and click **Push origin**.
 
-### Optional: Vercel / Netlify
+`index.html` must sit at the repo root, with `public/` beside it. Do not create a `site/` subfolder in the repo.
 
-- **Vercel:** import the repo, framework **Other**, no build command, output directory `.`. `vercel.json` adds headers/caching.
+### Optional: Netlify / GitHub Pages
+
 - **Netlify:** drag this folder into <https://app.netlify.com/drop>. `netlify.toml` sets caching/headers.
+- **GitHub Pages:** the repo root can also publish from `main` `/ (root)`, but the canonical tags point at the Vercel URL.
 
 ### If you add a custom domain later
 
-The tags currently use **`https://aris-total.github.io/`**. If you move to a custom domain, replace that string in:
+The tags currently use **`https://portfolio-livid-one-10.vercel.app/`**. If you move to a custom domain, replace that string in:
 
 - `index.html` — canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD
 - `sitemap.xml`
 - `robots.txt`
 
-`public/og.jpg` already matches the site's chrome name and the new “AI/Creative Director” line.
+`public/og.jpg` already matches the site's chrome name and the “AI/Creative Director” line.
 
 ---
 
@@ -88,7 +88,7 @@ Open `index.html`, find:
 var AVAILABILITY = "OPEN";
 ```
 
-Use `"OPEN"`, `"BOOKED"` or `"CLOSED"`. The Reach status strip and the receipt's Status row update themselves.
+Use `"OPEN"`, `"BOOKED"` or `"CLOSED"`. The Reach status strip updates itself.
 
 ### Add or edit a project
 
@@ -121,15 +121,49 @@ Search and replace `saishsharma205@gmail.com`, `@saishcreatesitall`, `wa.me/9179
 
 ### Fonts
 
-Fonts are self-hosted in `public/fonts/` (Anybody, Inter, JetBrains Mono, Courier Prime, Silkscreen — SIL Open Font License). Don't delete the folder; if you change fonts, update both the `@font-face` block near the top of `index.html` and the files.
+Fonts are self-hosted in `public/fonts/` (Anybody, Inter, JetBrains Mono, Courier Prime — SIL Open Font License). That is four faces; Silkscreen was removed in v13. Don't delete the folder; if you change fonts, update the `@font-face` block near the top of `index.html`, the `CORE` list in `sw.js` and the files.
 
 ### Service worker / cache
 
-`sw.js` caches the shell, fonts, name and posters so the second visit is instant and the site opens offline. Vimeo iframes are never cached. When you ship a big asset change, bump `const CACHE = "saish-v12-1";` near the top of `sw.js` so old clients get the new files. The current build is `v12-1`.
+`sw.js` caches the shell, fonts, name and posters so the second visit is instant and the site opens offline. Vimeo iframes are never cached. When you ship a big asset change, bump `const CACHE = "saish-v13-1";` near the top of `sw.js` so old clients get the new files. The current build is `v13-1`.
 
 ---
 
-## What changed in this build (v12)
+## What changed in this build (v13 — Taste & Fix)
+
+**Elevation system**
+- Added `--sh-1`, `--sh-2`, `--sh-3` (plus `--hi` / `--hi-paper` top-light) and applied them across receipts, pins, stickers, toons, the Subject print and file, keycaps, CTAs, the dossier sheet/stage/spec, previews/plate tiles and toasts. Hover lifts always move up one shadow step. No text shadows.
+
+**CH.04 Reach — one ending**
+- New two-column layout on wide screens: `LET'S TALK` headline, one human line (“Tell me what you want made. I'll tell you how it should move.”), the email address as the primary CTA (`mailto:` + Gmail fallback), a quiet `Copy email` button and a tidy contact row (Instagram, Open in Gmail, WhatsApp, Delhi). The old five-row stats table, lime `TOTAL` panel and scattered draggable stickers are gone.
+- The exit receipt is now a short souvenir docket pinned on the right: brand, date, a single `TIME ON SITE` line, `THANK YOU FOR VISITING!`, barcode, docket stamp, `NO REFUNDS` stamp and the tear-off email stub. Print receipt redraws this same docket to PNG.
+- `OVER-CREATE` and `NO SHOOT DAYS` moved to the Subject file as stamps. Stickers no longer drag; they still peel/cycle/copy, and links work as expected.
+- Fixed the lime overload: lime is now only the CTA arrow/hover signal (plus the existing cursor/progress/active states). Status LED, kickers, labels, the Archive decal text and the Instagram sticker are neutral/ice/chrome.
+
+**CH.03 Who I Am — real depth**
+- Portrait is now a framed print: paper mount, tape, hairline border, corner ticks, `Fig. 01 — Subject` caption, slight tilt, layered shadow and grain. The avatar is no longer lazy-loaded so it paints immediately.
+- The essay sits on a dark “Subject file” panel (`SS-03 / Mind`) with dot-grid texture, hairline border, corner ticks, layered shadow and a 60–68ch measure. All words are kept.
+- The three annotations became labelled fact rows inside the file; the stamps sit at the bottom.
+- Every `.toon` is now a die-cut sticker with a hard white outline, layered drop shadow, rotation, hover lift and shadowed tag bubbles. On wide screens the two rails hug the side columns with a 300px safe zone; below 1100px they collect into a dense 5/6-column sticker sheet below the file.
+
+**Type, copy, colour**
+- Four typefaces max (Anybody, Inter, JetBrains Mono, Courier Prime). Silkscreen and both font files were removed from CSS and the service worker.
+- Body copy is 16–17px, caps tracking is ≤ .12em, captions are ≥ 11px (mobile toon bubbles 10px bold), heading orphans are balanced with `text-wrap: balance`.
+- Archive’s two all-caps mono instruction paragraphs are now one quiet sentence-case line: “Six that move. Four that don’t. Hover to preview muted; play pins it; the title opens the player.”
+- Focus rings are ice, `[data-ch]` sections get a 92px scroll margin so the fixed HUD never clips `REACH` or `WHO I AM` on anchor jumps.
+
+**All-in**
+- `404.html` rebuilt with the same tokens, elevation, corner ticks, paper docket stamp and 44px tap targets.
+- `sw.js` bumped to `saish-v13-1`; CORE list trimmed to the four font families (31 assets).
+- OG card, boot, reduced-motion and no-JS paths checked. No-JS now hides the boot overlay and cursor so the page is readable.
+- Canonical/OG/JSON-LD/sitemap/robots point at the Vercel production URL.
+
+**Mobile / a11y**
+- Tap targets are ≥ 44px on touch layouts (HUD brand link has an expanded hit area; ledger links, card links and credits expand their hit box without changing receipt density).
+- Verified at 320, 390, 700, 768, 980, 1024, 1100, 1440 px: no horizontal scroll, no overlaps, no clipped CTA email, no overflowing receipt.
+- Every image has alt text (toon stickers included); all interactive controls are real links/buttons; reduced-motion and no-JS are safe.
+
+## What changed in v12
 
 - **Hero background:** the intro-reel still is gone. The nameplate now uses only the site’s grid + scanline background; the grid is applied site-wide for consistency.
 - **Smaller cursor:** ring 30px, hover grows to ~39px, click halo 36px.
@@ -188,6 +222,14 @@ Tested with Playwright in Chromium at **320, 360, 390, 430, 700, 701, 768, 820, 
 - Preview sound button appears only during preview; in real Chrome the Vimeo Player API unmutes and re-mutes it (badge updates to `Live preview · sound on` / `muted`).
 - S’QB card shows `1 year 6 months · 2025–2026` and the new “Did” line.
 - Reach is single-column with a wrapping sticker sheet at 1399px and below; the scattered two-column layout starts at 1400px. Screenshot-checked at 1063 and 1280px.
+
+**v13 checks (Playwright, Chromium)**
+- 1440×900 and 390×844 screenshots of nameplate, archive top, archive grid, ledger, Subject full including toons, Reach header/CTA/receipt/stickers/footer, dossier open and reduced-motion are saved in `../screenshots/after-*.png`.
+- Receipt PNG downloads (`saish-sharma-receipt-DKT-…png`); copy email, sticker cycle, HUD 1–4 keys and anchor jumps pass; console clean apart from Vimeo’s own headless embed response.
+- Mobile 390×844: `scrollWidth == innerWidth`, every interactive target ≥ 44px, no overlaps; 320px receipt and print button stay inside the viewport.
+- Only four font families are used in computed styles. Elevation shadows confirmed on print, file panel, ledger, reach docket, stickers, keycaps, print button and dossier sheet.
+- `sw.js` CORE: 31 assets, all present locally; cache name `saish-v13-1`.
+- No-JS: boot overlay hidden, content readable, noscript notes shown in the archive, ledger and docket.
 
 **Speed (throttled 4G: 9 Mbps, 40 ms, mobile 390 × 844)**
 - HTML: **1.84 MB → 128 KB**.

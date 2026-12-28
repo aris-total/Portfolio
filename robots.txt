@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aris-total.github.io/sitemap.xml
+Sitemap: https://portfolio-livid-one-10.vercel.app/sitemap.xml

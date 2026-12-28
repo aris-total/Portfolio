@@ -1,12 +1,12 @@
 # UPGRADES — what is done and what to do next
 
-The v12 build already ships the main features from this list plus the specific fixes: channel transitions, native share, AVIF, service worker, chapter rail, hover video previews with a real sound toggle, smaller interactive cursor, grid-only background, chrome eye, decal line removal, receipt band removal, the AI/Creative Director copy, and the Reach split-view layout fix. This file is now the next-step list.
+The v13 “Taste & Fix” build ships the main features from this list plus the specific fixes: a four-face type system, an elevation system, a rebuilt single-focus Reach ending, a framed print + Subject file + die-cut sticker sheet for Who I Am, a rebuilt 404, no-JS/reduced-motion handling and canonical tags pointing at the Vercel URL. This file is now the next-step list.
 
 ---
 
 ## P0 — before sharing the link
 
-1. **Real domain + social tags (S).** Replace `saishsharma.vercel.app` in `index.html`, `sitemap.xml` and `robots.txt`, then deploy. This is what makes a WhatsApp/Instagram DM unfurl correctly.
+1. **Real domain (S).** Canonical, OG, JSON-LD, `sitemap.xml` and `robots.txt` now point at `https://portfolio-livid-one-10.vercel.app/`. If a custom domain is added, replace that URL in those files and add it in Vercel → Domains. This is what makes a WhatsApp/Instagram DM unfurl correctly.
 2. **Real phone pass (S).** The site is verified at 320–430 px in emulation; test Safari/Android on 4G: Vimeo previews, native share, `mailto`, clipboard and the bottom dock. Native share can only be truly checked on a phone.
 3. **Vimeo privacy check (S).** For each of the six videos, allow embedding on the new domain. The preview and dossier both use Vimeo embeds; the “Open on Vimeo” link is the fallback.
 4. **Analytics (S).** Vercel Analytics or Plausible. Track preview starts, dossier opens, tile clicks, share/copy and the mailto CTA. Cookie-free.
@@ -46,18 +46,20 @@ The v12 build already ships the main features from this list plus the specific f
 - Re-run the 4G check after adding anything above the fold. Do not use 3G as the reference any more; 4G is the floor.
 - If you add a third-party script (analytics/chat), load it after `load` and keep it under 20 KB. The only runtime third party now is Vimeo, and only when a preview or dossier opens.
 - If you replace an image and the browser shows the old one: hard-refresh, then bump `CACHE` in `sw.js` and redeploy.
-- Bump `CACHE` on every deploy that changes public assets. Version it as `saish-v11-3`, `v11-4`, etc.
+- Bump `CACHE` on every deploy that changes public assets. Current version: `saish-v13-1`; next one `saish-v13-2`, etc.
 
 ---
 
 ## Aesthetic notes
 
-- **One giant type moment per page** is the name. Keep the other headings quieter; the hierarchy is working.
+- **One giant type moment per page** is the name. Keep the other headings quieter; Reach deliberately pairs the chapter title `REACH` with the single invitation `LET'S TALK`.
 - **The hero air is intentional.** The static frame + chrome name is enough; do not add another loop just to fill it.
 - **The receipts are the brand.** New features should be a receipt line, stamp, sticker, decal or docket number — not a rounded card.
+- **Lime is one signal.** It lives on the Reach CTA arrow/hover, the cursor, the progress line and active states. Kickers, labels and status lights stay ice/chrome.
+- **Four faces only:** Anybody (display), Inter (text), JetBrains Mono (labels), Courier Prime (receipts). Do not add a pixel face back.
 - **Motion budget:** one ambient loop (ticker/float), one interaction response (preview/peel), one entrance per section, one channel-change ident. Don't add a fifth.
-- **The new cursor is a control, not a toy.** Keep the ring at 38 px, green only on interactive targets, and never scale it past ~55 px.
-- **Sound:** an optional ambient loop could work, but only with a visible, remembered mute control and reduced-motion respect. The receipt already has an “Audio engaged” line waiting for it.
+- **The cursor is a control, not a toy.** Keep the ring at 30 px, lime only on interactive targets, and never scale it past ~55 px.
+- **Sound:** preview sound is per-preview and muted by default; keep it that way.
 
 ---
 
